@@ -2,17 +2,6 @@
   const $ = (s, r = document) => r.querySelector(s);
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // The red half of the logo turns over once when the page opens, then whenever it's pressed.
-  const red = $('.red');
-  let half = 0;
-  const setRed = () => { red.style.transform = `rotate(${half * 180}deg)`; };
-  if (!still) {
-    half = -1;
-    setRed();
-    setTimeout(() => { half = 0; setRed(); }, 700);
-  }
-  $('.logo').addEventListener('click', () => { half++; setRed(); });
-
   // Both games sit on one sheet. The stage shows the top half, and turning the sheet swaps them.
   const stage = $('.stage'), turn = $('.turn'), seam = $('.seam');
   const faces = [$('.ff'), $('.us')];

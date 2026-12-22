@@ -11,8 +11,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 
 .hero{min-height:88svh;padding:var(--pad);display:flex;flex-direction:column;justify-content:center;gap:clamp(2rem,6vh,4rem)}
 .logo{width:min(100%,150svh);align-self:center}
-.logo svg{width:100%;height:auto;overflow:visible}
-.red{transform-box:fill-box;transform-origin:center;transition:transform var(--turn)}
+.logo svg{width:100%;height:auto}
 .hero p{max-width:34ch;font-size:clamp(1.15rem,2vw,1.5rem);line-height:1.35}
 
 .hero a{color:inherit;font-weight:700;text-decoration-thickness:.15em;text-underline-offset:.2em}
@@ -87,4 +86,4 @@ footer{padding:2.5rem var(--pad)}
 .go{justify-self:center}
 }
 @media(max-width:379px){.pick{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(prefers-reduced-motion:reduce){.red,.js .moving,.pick button{transition:none!important}}
+@media(prefers-reduced-motion:reduce){.js .moving,.pick button{transition:none!important}}
