@@ -2,38 +2,55 @@
   const $ = (s, r = document) => r.querySelector(s);
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // Both games sit on one sheet. The stage shows the top half, and turning the sheet swaps them.
+  // The sheet has two sides. The stage shows the top half, and turning the sheet swaps them.
+  // Once a turn is over, the side nobody can see gets the next game.
   const stage = $('.stage'), turn = $('.turn'), seam = $('.seam');
-  const faces = [$('.ff'), $('.us')];
-  const names = ['Football Fixer', 'Unfortunate Sons'];
-  let turns = 0;
+  const faces = [...document.querySelectorAll('.face')];
+  const names = faces.map(f => $('h2', f).textContent);
+  let turns = 0, on = 0;
 
-  const fit = () => { stage.style.height = `${faces[0].offsetHeight + seam.offsetHeight}px`; };
-  const show = () => {
-    const on = Math.abs(turns % 2);
-    turn.style.transform = `rotate(${turns * 180}deg)`;
-    turn.classList.toggle('over', on === 1);
-    faces[on].inert = false;
-    faces[1 - on].inert = true;
-    seam.setAttribute('aria-label', `Flip to ${names[1 - on]}`);
-    return on;
+  const next = () => (on + 1) % faces.length;
+  const fit = () => { stage.style.height = `${faces[on].offsetHeight + seam.offsetHeight}px`; };
+  const label = () => {
+    const [up, down] = turns % 2 ? ['.nb', '.na'] : ['.na', '.nb'];
+    $(up, seam).textContent = names[on];
+    $(down, seam).textContent = names[next()];
+    seam.setAttribute('aria-label', `Flip to ${names[next()]}`);
+  };
+  const settle = () => {
+    const over = turns % 2 === 1;
+    faces.forEach((f, i) => {
+      f.inert = i !== on;
+      f.classList.toggle('under', (i === on) === over);
+      f.classList.toggle('away', i !== on && i !== next());
+    });
+    label();
   };
   const flip = () => {
+    settle();
     turn.classList.add('moving');
+    faces[on].inert = true;
+    on = next();
+    faces[on].inert = false;
     turns++;
-    const on = show();
+    turn.style.transform = `rotate(${turns * 180}deg)`;
+    turn.classList.toggle('over', turns % 2 === 1);
+    if (still) settle();
+    else setTimeout(label, 450);
     history.replaceState(null, '', `#${faces[on].id}`);
     window.scrollTo({ top: stage.getBoundingClientRect().top + scrollY, behavior: still ? 'auto' : 'smooth' });
   };
   const fromHash = () => {
     const want = faces.findIndex(f => `#${f.id}` === location.hash);
     if (want < 0) return;
-    if (want !== Math.abs(turns % 2)) { turns++; show(); }
+    on = want;
+    settle();
     window.scrollTo(0, stage.getBoundingClientRect().top + scrollY);
   };
+  turn.addEventListener('transitionend', e => { if (e.target === turn) settle(); });
   new ResizeObserver(fit).observe(turn);
+  settle();
   fit();
-  show();
   addEventListener('load', fromHash);
   addEventListener('hashchange', fromHash);
   seam.addEventListener('click', flip);
