@@ -67,10 +67,6 @@
       big.src = b.dataset.src;
       big.alt = b.dataset.c;
       $('figcaption', box).textContent = b.dataset.c;
-      // Some pictures go somewhere if you click the big one.
-      const link = big.closest('a');
-      if (link && b.dataset.to) link.href = b.dataset.to;
-      else if (link) link.removeAttribute('href');
     });
   }
   for (const box of document.querySelectorAll('.pick')) {
