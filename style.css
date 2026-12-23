@@ -82,6 +82,7 @@ footer{padding:2.5rem var(--pad)}
 .found .get{display:flex;flex-wrap:wrap;gap:1rem;margin:1.5rem 0 2rem}
 .found .get a{background:#fff;color:#000;text-decoration:none;font-size:1.5rem;padding:.8rem 1.4rem}
 .found .get a:hover{background:#000;color:#fff}
+.vs.found .get a:hover{background:var(--red)}
 .found .get span{font-size:1rem;font-weight:500}
 .found .fine{grid-column:1/-1;border-top:6px solid;padding-top:1.5rem}
 
