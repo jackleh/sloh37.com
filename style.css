@@ -27,6 +27,10 @@ h3{font-size:2.5rem;margin-bottom:1rem}
 .about p{max-width:46ch;margin-bottom:1rem}
 .about .sub{font-size:1.5rem;font-weight:700;margin-top:-.9rem}
 .kind{font-weight:700}
+.about .get{display:flex;flex-wrap:wrap;align-items:center;gap:1.25rem;margin-top:1.5rem}
+.about .get a{color:inherit;font-size:1rem;text-underline-offset:.2em}
+.about .get a:first-child{background:var(--red);color:#fff;font-weight:700;font-size:1.5rem;text-decoration:none;padding:.8rem 1.6rem}
+.about .get a:first-child:hover{background:#000}
 .warn{border-top:6px solid;padding-top:.9rem}
 
 .big{width:100%;height:auto;aspect-ratio:16/9;background:#000}
@@ -95,6 +99,7 @@ footer{padding:2.5rem var(--pad)}
 .about h2{order:-3;margin:0;font-size:clamp(3.6rem,19vw,7rem)}
 .about .sub{order:-2;margin:0}
 .shots{order:-1}
+.about .get{order:-1;margin:0}
 .about p{margin:0}
 .play{margin-top:1rem}
 .pick{grid-template-columns:repeat(4,minmax(0,1fr));gap:.6rem}
