@@ -18,7 +18,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 
 .face .in{max-width:1440px;margin:auto;padding:var(--pad);display:grid;gap:clamp(1.5rem,3vw,3rem);grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);grid-template-areas:"shots about" "play play";align-content:start}
 .ff{background:#fff;color:#000}
-.us{background:var(--red);color:#fff}
+.us,.vd{background:var(--red);color:#fff}
 .vs{background:#000;color:#fff}
 .shots{grid-area:shots}.about{grid-area:about}.play{grid-area:play}
 h2,h3,.seam{font-family:"League Gothic",Impact,sans-serif;font-weight:400;text-transform:uppercase;line-height:.92}
@@ -31,6 +31,8 @@ h3{font-size:2.5rem;margin-bottom:1rem}
 .about .get a{color:inherit;font-size:1rem;text-underline-offset:.2em}
 .about .get a:first-child{background:var(--red);color:#fff;font-weight:700;font-size:1.5rem;text-decoration:none;padding:.8rem 1.6rem}
 .about .get a:first-child:hover{background:#000}
+.vd .get a:first-child{background:#fff;color:#000}
+.vd .get a:first-child:hover{background:#000;color:#fff}
 .warn{border-top:6px solid;padding-top:.9rem}
 
 .big{width:100%;height:auto;aspect-ratio:16/9;background:#000}
@@ -46,6 +48,7 @@ figcaption{padding:.6rem 0;font-weight:700}
 .cards button{border:4px solid;padding:.4rem .4rem .6rem}
 .cards img{background:#ddd}
 .vs .cards img{background:#3a3a3a}
+.vd .cards img{background:#1c1512;image-rendering:auto}
 .cards [aria-pressed=true]{background:#000;color:#fff;border-color:#000;transform:translateY(-10px) rotate(-3deg)}
 .vs .cards [aria-pressed=true]{background:#fff;color:#000;border-color:#fff}
 .squad button{border-bottom:8px solid transparent}
