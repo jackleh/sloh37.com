@@ -1,0 +1,45 @@
+Vietnam Survivors
+Copyright (c) 2026 SLOH37. All rights reserved.
+
+
+To play the game, you need a copy that came from SLOH37, or from a store that SLOH37 sells it in.
+
+If you have one, you can:
+
+- Play it on all of your own devices.
+- Keep a spare copy for yourself.
+- Make videos, streams, pictures and reviews of it, put them anywhere, and earn money from them.
+
+You can't do any of these unless SLOH37 has said yes in writing first:
+
+- Download or play a copy that didn't come from SLOH37 or from one of those stores.
+- Give, lend or sell copies of it to anybody, or put it up for download.
+- Change it, or share a changed version of it.
+- Take its pictures, music, sounds, words or code and use them in something else.
+
+If the law where you live lets you do something, this doesn't take that away.
+
+
+Other versions
+
+These rules are for the version they came with. SLOH37 can have other rules for later versions. Copies that were
+given out earlier with the Creative Commons Attribution-ShareAlike 4.0 license stay under that one.
+
+
+Other people's work
+
+Some parts of the game belong to other people and have their own licenses. The rules above aren't for those parts,
+and don't take away anything that their licenses let you do.
+
+- "Hero's Way", "Fatality" and "Race To The Death" by John Bartmann, from the Free Music Archive. The downloads have
+  them saved at a smaller size. Nothing else about them has been changed.
+  CC BY 4.0: https://creativecommons.org/licenses/by/4.0/
+  https://freemusicarchive.org/music/John_Bartmann/80s-action-montage/
+- The Godot Engine, and the software inside it. MIT and others.
+- The GNU Unifont lettering. SIL Open Font License.
+
+
+No promises
+
+The game comes as it is, with no warranty of any kind. As far as the law allows, SLOH37 isn't responsible for any
+damage that comes from using it.
